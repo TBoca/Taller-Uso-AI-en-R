@@ -1,0 +1,80 @@
+@import url("https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700&display=swap");
+
+/*-- scss:defaults --*/
+
+$body-bg: #f3f1e8;
+$body-color: #4e3629;
+$font-family-sans-serif: "Raleway", sans-serif;
+$presentation-heading-font: "Raleway", sans-serif;
+$presentation-font-size-root: 48px;
+$link-color: #0057b8;
+$presentation-heading-color: #0057b8;
+$code-color: #cc0000;
+$code-block-bg: #ded9ca;
+$code-block-border-color: #000000;
+
+/*-- scss:rules --*/
+
+.reveal {
+  --r-main-font-size: 34px;
+}
+
+.reveal #title-slide h1 {
+  font-size: 1.75em;
+}
+
+.reveal .slides section > h2 {
+  text-align: center;
+}
+
+.reveal h1,
+.reveal h2,
+.reveal h3 {
+  text-transform: none;
+}
+
+.reveal #title-slide .subtitle,
+.reveal #title-slide .quarto-title-author-name {
+  font-size: 1.44em;
+  color: $link-color;
+}
+
+.reveal .slide-number {
+  color: $link-color;
+}
+
+.reveal .footer {
+  font-size: 0.5em !important;
+  text-align: right !important;
+}
+
+.reveal .slides section .fragment.semi-fade-out {
+	opacity: 1;
+	visibility: inherit;
+
+	&.visible {
+		opacity: 0.25;
+		visibility: inherit;
+	}
+}
+
+.sectionhead {
+  font-size: 2em;
+  text-align: center;
+  color: $presentation-heading-color;
+  font-family: $presentation-heading-font;
+  background-color: $body-bg;
+  margin: 1px;
+  padding: 2px 2px 2px 2px;
+  width: 120px;
+  border-left: 10px solid;
+}
+
+.blackbox {
+  color: #000000;
+  background-color: transparent;
+  margin: 1px;
+  padding: 5px 2px 5px 2px;
+  height: 205px;
+  border: 2px solid;
+}

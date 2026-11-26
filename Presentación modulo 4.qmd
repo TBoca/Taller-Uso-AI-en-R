@@ -1,0 +1,238 @@
+---
+title: "Integración de inteligencia artificial en la enseñanza de programación en R y análisis de datos en el nivel universitario"
+subtitle: "Módulo 4: Introducción a los agentes y Aspectos éticos y buenas prácticas"
+author: "Dra Teresa Boca"
+format:
+  revealjs:
+    theme: [moon, custom.scss]
+    embed-resources: true
+editor: visual
+header-includes: |
+  <style>
+    .reveal .temario-title {
+      font-size: 1.15em;
+    }
+    
+  </style>
+---
+
+```{r}
+#| label: setup
+#| include: false
+library(knitr)
+```
+
+## Agentes
+
+**Diferencia Fundamental: Chat con IA vs. Agente de IA**
+
+| ***Chat con IA:** Es reactivo* . Opera bajo un modelo de "ping-pong", donde el usuario realiza una pregunta o petición, la IA responde y requiere la intervención e iteración constante del humano en cada paso del proceso .
+| 
+| ***Agente de IA:*** Es autónomo . Se le asigna un objetivo final y el agente es capaz de pensar, trazar su propio plan de acción, ejecutar los pasos necesarios usando herramientas y entregar el resultado final sin que el usuario tenga que dirigir cada detalle.
+
+## Definiciones
+
+::: incremental
+- **Componentes Principales**:
+
+  - **Agente:** no es un LLM ni una IA por sí solo, sino un software que utiliza un LLM como motor de inteligencia.
+
+  - **LLM (cerebro):** aporta la capacidad de razonar, comprender y procesar el lenguaje.
+
+  - **Herramientas (Tools):** permiten conectarse con aplicaciones externas (Excel, Gmail, Google Drive, web) y realizar acciones concretas.
+
+  - **Habilidades (Skills):** son instrucciones paso a paso que enseñan cómo realizar tareas específicas.
+
+  - **Memoria y lógica interna:** permiten conservar el contexto, recordar pasos anteriores y organizar tareas complejas.
+
+  - **Arnés (Harness):** es el entorno técnico que integra y coordina todos los componentes para que el agente funcione.
+:::
+
+## Ejemplo: La Analogía del Científico y el Laboratorio
+
+::: incremental
+Para explicar la arquitectura de forma sencilla en una presentación:
+
+- El **Agente** es el científico completo.
+
+- El **LLM** es su cerebro.
+
+- Las **Herramientas (Tools)** son sus instrumentos de trabajo (microscopio, computadoras, reactivos).
+
+- Las **Skills** son los libros y guías de procedimiento que consulta para ejecutar sus experimentos.
+
+- El **Arnés (Harness)** es el laboratorio físico completo donde ocurre la actividad.
+:::
+
+## Niveles de Agentes de IA (Clasificación Didáctica)
+
+::: incremental
+- **Nivel 1:** Agentes invisibles en el chat (ChatGPT, Claude, Gemini)
+
+- **Nivel 2:** Chats con Skills (guías de trabajo integradas)
+
+- **Nivel 3:** Agentes empaquetados con nombre propio e identidad
+
+- **Nivel 4:** Agentes automatizados (se activan por horarios/eventos)
+
+- **Nivel 5:** Orquestadores con subagentes (coordinan múltiples agentes)
+:::
+
+## Agente en VSC
+
+![](imagenes/AgenteVSC.jpg){fig-align="center"}
+
+## Entorno
+
+![](imagenes/Guia.png){fig-align="center"}
+
+## Prompt sugerido
+
+::: {}
+```         
+Armá un shiny app con la base de datos iris para mostrar de forma pedagogica la estimación de estadíticos descriptivos? 
+
+Llamala clase 1, e inclui las formulas de la media, median varianza y desvio?
+
+Arma un ejercicio usando webr, donde el alumno tenga que completar o seleccionar algo, en este ejercicio deberias poner el nombre de las varibles que correponden a x 
+
+Subila a posit cloud
+```
+
+[Enlace clase 1](https://connect.posit.cloud/biometriatb/content/01a21901-824a-3f6d-241c-7be3633a1367)
+:::
+
+## Qué es (y qué no es) la IA generativa de código
+
+::::: columns
+::: {.column width="50%"}
+### Lo que hace
+
+- Predice el código más *probable* según su entrenamiento y tu prompt
+- Reproduce patrones comunes
+- Propone soluciones en segundos
+:::
+
+::: {.column width="50%"}
+### Lo que no hace
+
+- No ejecuta ni prueba el código por sí misma (salvo que se le dé un entorno)
+- No conoce el contexto completo de tu proyecto
+- No garantiza corrección, seguridad ni eficiencia
+:::
+:::::
+
+## Interpretación
+
+> **Si no podés explicarlo, no deberías usarlo.**
+
+::: incremental
+- Leer el código línea por línea antes de integrarlo
+- Entender el **algoritmo**, la complejidad y los supuestos
+- Preguntarse: ¿por qué esta solución y no otra?
+- Pedirle a la IA que **explique** su código… y contrastar esa explicación con la documentación oficial
+- Documentar las decisiones: el "por qué", no solo el "qué"
+:::
+
+## Uso responsable
+
+::::: columns
+::: {.column width="50%"}
+### Ética y privacidad
+
+- No ingresar datos personales, credenciales ni información confidencial en prompts
+- Conocer las políticas de datos de cada herramienta
+- Cumplir normativas aplicables (p. ej., protección de datos personales)
+:::
+
+::: {.column width="50%"}
+### Profesionalismo
+
+- Respetar licencias y políticas de la organización
+- Ser **transparente**: indicar cuándo y cómo se usó IA
+- Mantener trazabilidad (commits, comentarios, PRs)
+- Asumir la autoría y la responsabilidad del resultado
+:::
+:::::
+
+## Checklist antes de aceptar código de IA
+
+::: incremental
+- [ ] ¿Entiendo cada línea y puedo explicarla?
+
+- [ ] ¿Las librerías y funciones existen y están vigentes?
+
+- [ ] ¿No expone secretos ni maneja datos sensibles de forma insegura?
+
+- [ ] ¿Cumple las licencias y políticas de mi organización?
+
+- [ ] ¿Quedó registrado que fue generado o asistido por IA?
+:::
+
+## Tokens y cómo se cobran
+
+Los modelos cobran por **token** (un fragmento de texto, aproximadamente ¾ de palabra). El precio se expresa **por millón de tokens** y se diferencia entre:
+
+- **Entrada (input):** lo que se envía al modelo (prompt, tablas, documentos).
+- **Salida (output):** lo que el modelo genera. Suele costar entre 2 y 6 veces más que la entrada.
+
+Además, los modelos con razonamiento ("thinking") generan **tokens de razonamiento** que se facturan como salida aunque no se vean.
+
+## Precios de referencia
+
+Precios en USD por millón de tokens, según comparativas de agosto-octubre 2026.
+
+```{r}
+#| label: tbl-precios
+#| tbl-cap: "Precios de referencia por millón de tokens (USD). Verificar en fuentes oficiales."
+
+precios <- data.frame(
+  Proveedor = c("OpenAI", "OpenAI", "OpenAI", "Anthropic", "Google"),
+  Modelo    = c("GPT-5.6 Sol", "GPT-5.6 Terra", "GPT-5.6 Luna",
+                "Claude Opus 5.5", "Gemini 3.1 Pro (<=200k)"),
+  Entrada   = c(5.00, 2.00, 0.20, 4.00, 2.00),
+  Salida    = c(30.00, 12.00, 1.20, 20.00, 12.00)
+)
+precios$Ratio_salida_entrada <- round(precios$Salida / precios$Entrada, 1)
+
+kable(precios, align = "llrrr",
+      col.names = c("Proveedor", "Modelo", "Entrada", "Salida", "Salida/Entrada"))
+```
+
+## Caso de estudio: GitHub Copilot
+
+::: incremental
+- GitHub Copilot es un asistente integrado en editores de código.
+
+- En análisis de datos con R se usa sobre todo para **escribir, explicar y depurar código** (por ejemplo, scripts de limpieza o gráficos), más que para "leer" los datos directamente.
+
+- Esto reduce el consumo de tokens frente a pegar tablas completas en un chat.
+:::
+
+## Conclusiones
+
+::: incremental
+- El costo depende más de la **elección del modelo** y del **volumen de tokens enviados** que del número de consultas.
+
+- Las cuotas gratuitas sirven para **prototipar y aprender**, no para producción ni para datos sensibles.
+
+- GitHub Copilot pasó en junio de 2026 a un modelo de **créditos por tokens**: las sugerencias de código en línea siguen sin costo, pero el chat y el agente consumen créditos.
+
+- Para análisis de datos con R, el uso moderado de chat puede superar los créditos del plan Pro, así que conviene medir el propio consumo.
+:::
+
+## Instalar un servidor local
+
+https://ollama.com/download
+
+![](imagenes/instalar%20Ollama.jpg){fig-align="center" width="511"}
+
+## Conectar Ollama desde Positron
+
+En Positron:
+
+1.  Abrí la paleta de comandos con Ctrl + Shift + P.
+2.  Buscá Posit Assistant: Configure AI Providers.
+3.  Se abrirá la ventana de proveedores de modelos.
+4.  Buscá Ollama (local).
+5.  Hacé clic en Connect.
